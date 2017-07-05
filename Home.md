@@ -260,11 +260,11 @@ val serviceA = ctx.get<ServiceA>()
 val serviceA = ctx.getOrNull<ServiceA>() 
 ```
 
-### Compile time & Lazy linking
+### Runtime Safety, Compiled code base & Lazy linking
 
-All your definitions are checked at compile time (your code is compiling), and the linking with `get()` is resolved lazily.
+All your definitions are checked at compile time (your code is compiling), and the linking with `get()` is resolved lazily. Then your module definitions are entirely refactored with your code base, and the execution is safely linked.
 
-The `get()` function ask the container for given definition. But all of this done lazily, when you ask the dependency. That means that your can provide later definition:
+If needed, you can use any safe operator like `getOrNull()`or `injectOrNull()` to protect your code. No need of extra compilation or code generation while defining your modules, the `get()` function ask the container for given definition. But all of these definitions are resolved lazily (at runtime), when you ask the dependency. That means that your can provide later definition:
 
 ```kotlin
 // used classes
