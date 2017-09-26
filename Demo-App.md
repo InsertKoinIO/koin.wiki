@@ -1,0 +1,33 @@
+First page description for demo app
+
+The snippet below declares compoents [scoped](https://github.com/Ekito/koin/wiki#scopes) for MainActivity class:
+
+```Kotlin
+class MyModule : AndroidModule() {
+
+    val TAG = MyModule::class.java.simpleName
+
+    override fun context() =
+            declareContext {
+                // Scope for MainActivity
+                scope { MainActivity::class }
+        
+                // provided some components
+                provide { WeatherService(get()) }
+                provide { createClient() }
+        
+        // build retrofit web service with android String resource url
+                provide { retrofitWS(get(), resources.getString(R.string.server_url)) }
+            }
+
+    private fun createClient(): OkHttpClient {//return OkHttpClient}
+
+    private fun retrofitWS(okHttpClient: OkHttpClient, url: String): WeatherWS { // create retrofit WeatherWS class}
+}
+```
+
+**AndroidModule** also gives you the possibility to retrieve Android resources directly in your module context (*ApplicationContext*, *Resources* & *Assets*). e.g: You can retrieve an Android string resouce like this:
+
+```Kotlin
+resources.getString(R.string.server_url)
+```
