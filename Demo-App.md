@@ -1,4 +1,5 @@
-First page description for demo app
+# A complete tutorial
+
 
 The snippet below declares compoents [scoped](https://github.com/Ekito/koin/wiki#scopes) for MainActivity class:
 
