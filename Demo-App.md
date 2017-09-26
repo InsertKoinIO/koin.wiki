@@ -1,6 +1,17 @@
 # A complete tutorial
 
 
+
+## Sample App
+
+You can find a demo app here: [github sources](https://github.com/Ekito/koin/tree/master/koin-android/demo-app)
+
+This sample shows the basic concepts of:
+
+* A [Module](https://github.com/Ekito/koin/blob/master/koin-android/demo-app/src/main/kotlin/koin/sampleapp/koin/MyModule.kt) -- Module example to create okhttpClient, retrofit and web service component
+* An [Application](https://github.com/Ekito/koin/blob/master/koin-android/demo-app/src/main/kotlin/koin/sampleapp/MainApplication.kt) -- Setup for loading module with Android application
+* An [Activity](https://github.com/Ekito/koin/blob/master/koin-android/demo-app/src/main/kotlin/koin/sampleapp/MainActivity.kt) -- Inject `WeatherService` into MainActivity
+
 The snippet below declares compoents [scoped](https://github.com/Ekito/koin/wiki#scopes) for MainActivity class:
 
 ```Kotlin
