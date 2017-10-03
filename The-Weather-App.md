@@ -1,6 +1,6 @@
-# The weather demo app
+# The weather app
 
-The Koin project own an Android demo app, which tries to cover general dependency injection usecases with Koin.
+The Koin project own an Android demo app, which tries to cover general dependency injection usecases with Koin. You can find the app sources here: [demo-app](https://github.com/Ekito/koin/tree/master/koin-android/demo-app)
 
 <screenshots>
 
