@@ -3,7 +3,10 @@
 ### Changes in 0.3.x
 
 _Gradle/Maven_
-* android & android-support packages has been merged into android
+* **android & android-support modules has been merged into android** Please use now:
+```gradle
+compile 'org.koin:koin-android:0.3.0'
+```
 
 _Core_
 * Kotlin 1.1.50
