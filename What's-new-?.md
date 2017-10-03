@@ -1,5 +1,28 @@
 ## What's new?
 
+### Changes in 0.3.x
+
+_Gradle/Maven_
+* android & android-support packages has been merged into android
+
+_Core_
+* Kotlin 1.1.50
+* KoinContext / Context - simplified operator injection (removed nullable functions)
+* KoinContext.get() can make Injection by name
+* KoinContext.get() resolution can't be null anymore
+* Koin.build() can now build module list
+* Context.get() can provide a name for the given component
+* Context.get() operator have a bind property, to specify list of compatible interfaces to bind - is an alternative to bind {} operator
+
+_Android_
+* Merge android-support module - android module depends on last support library
+* inject() can't be null anymore
+* inject() can be done by name
+* property() can do property injection - can be nullable data
+
+_Demo App_
+* Weather demo application has been reviewed to be more complete : Full MVP example, RxJava Scheduling, Unit Tests with partial modules
+
 ### Changes in 0.2.x
 
 **Koin & Koin-Android project has meen merged**
