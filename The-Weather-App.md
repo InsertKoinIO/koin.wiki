@@ -147,7 +147,7 @@ You can also use the `by property()` in Android classes.
 
 A scope is a set of instances. The idea is to handle different components lifecycle and then release components with your needs.
 
-In wweather view Activity, we release the _WeatherActivity_ scope on `onDestroy()`:
+In weather view Activity, we release the _WeatherActivity_ scope on `onDestroy()`:
 
 ```kotlin
 override fun onDestroy() {
