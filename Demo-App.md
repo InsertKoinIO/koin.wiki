@@ -1,77 +1,140 @@
-# A complete tour ok Koin - The weather demo app (still in progress)
+# The weather demo app
 
-The Koin project own an Android demo app, which tries to cover globally the usecases with Koin. 
+The Koin project own an Android demo app, which tries to cover general dependency injection usecases with Koin.
 
 <screenshots>
 
+## About the app
 
-## Starting with Koin
+The weather app demo is a small app, which main view offers weather for given entered location. Just hit the FAB button, give an address and the weather will show up.
 
-### Gradle dependency
-First thing to check is your dependency:
 
-```gradle
-compile 'org.koin:koin-android:$last_version'
-```
-$last_version represents the last version of Koin, that you can found on
+## Starting Koin
+
+Once you have declared your Koin dependency in your gradle file (check latest version [here](https://github.com/Ekito/koin)), you're ready to go!
 
 ### Android Application
 
-[MainApplication](https://github.com/Ekito/koin/blob/master/koin-android/demo-app/src/main/kotlin/koin/sampleapp/MainApplication.kt)
+The first thing to do is to make your app being **KoinContextAware**. The [MainApplication](https://github.com/Ekito/koin/blob/master/koin-android/demo-app/src/main/kotlin/koin/sampleapp/MainApplication.kt) class extends the `KoinContextAware`interface and implement a backing property for `KoinContext`
 
 ```Kotlin
 class MainApplication : Application(), KoinContextAware {
 
-    /**
-     * KoinContext property
-     */
+    //KoinContext property
     lateinit var koinContext: KoinContext
 
-    /**
-     * KoinContext getter
-     */
+    //KoinContext getter
     override fun getKoin(): KoinContext = koinContext
 
     override fun onCreate() {
         super.onCreate()
 
-        // init Koin with NetworkModule module
+        // init Koin with all modules
         koinContext = Koin().init(this).build(allModules())
-        // Fill url property
-        koinContext.setProperty(WebModule.SERVER_URL, resources.getString(R.string.server_url))
-
-        Iconify.with(WeathericonsModule())
+        
+        //...
     }
 }
 ```
 
-[**KoinContextAware**](https://github.com/Ekito/koin/blob/master/koin-android/demo-app/src/main/kotlin/koin/sampleapp/MainApplication.kt#L13)
-
-[Init module](https://github.com/Ekito/koin/blob/master/koin-android/demo-app/src/main/kotlin/koin/sampleapp/MainApplication.kt#L29)
-
+Your Koin context is initialized thanks to the `Koin()` builder with the following line:
 ```Kotlin
 koinContext = Koin().init(this).build(allModules())
 ```
 
+You are now ready to 
+
+_NB_: `allModules()` is a function that return a list of `AndroidModule`
+ 
+ 
 ## Modules
 
-[All modules](https://github.com/Ekito/koin/blob/master/koin-android/demo-app/src/main/kotlin/koin/sampleapp/di/all_modules.kt)
+You have to declare your dependencies with the Koin DSL. 
+
+
+### Koin DSL
+
+To describe your module, you can use the following **Koin DSL** keywords:
+
+* `provide { /* component definition */ }` declares a component for your [Module](https://github.com/Ekito/koin/wiki#module-class) - You provide a function to instanciate your component
+* `bind {/* compatible type */}` [bind](https://github.com/Ekito/koin/wiki#type-binding) a compatible type for *provided definition* (use it behind provide{} expression)
+* `get()` resolve a component dependency
+* `scope {/* scope class */}` use the given [scope](https://github.com/Ekito/koin/wiki#scopes) for current module's definitions
+
+### Weather App Modules
+
+Modules have been gathered in a [dedicated file](https://github.com/Ekito/koin/blob/master/koin-android/demo-app/src/main/kotlin/koin/sampleapp/di/all_modules.kt). This file describes the following modules:
 
 * [WeatherModule](https://github.com/Ekito/koin/blob/master/koin-android/demo-app/src/main/kotlin/koin/sampleapp/di/all_modules.kt#L24) - Weather view module 
 * [MainModule](https://github.com/Ekito/koin/blob/master/koin-android/demo-app/src/main/kotlin/koin/sampleapp/di/all_modules.kt#L24) - Global definitions
 * [WebModule](https://github.com/Ekito/koin/blob/master/koin-android/demo-app/src/main/kotlin/koin/sampleapp/di/all_modules.kt#L43) - Web services components
 
-MainModule & WebModule declare singlestons.
+MainModule & WebModule are declaring singletons components (RxScheduler, OkHttp client, Retrofit Web Services).
 
-WeatherModule is [scoped to WeatherActivity](https://github.com/Ekito/koin/blob/master/koin-android/demo-app/src/main/kotlin/koin/sampleapp/di/all_modules.kt#L29).
+WeatherModule declares a WeatherView presenter, that is scoped with the WeatherView activity.
 
+### Components resolution
+
+```kotlin
+class WeatherModule : AndroidModule() {
+    override fun context() =
+            declareContext {
+                //...
+                provide { WeatherPresenter(get(), get()) }
+            }
+}
+```
+
+You can directly bind any components in constructor, with `get()` operator in your module. This will solve the right instance on resolution time. Here, we resolve needed depencies for `WeatherPresenter` class.
+ 
+
+### Scopes & Interface Bindings
+
+WeatherModule is [scoped to WeatherActivity](https://github.com/Ekito/koin/blob/master/koin-android/demo-app/src/main/kotlin/koin/sampleapp/di/all_modules.kt#L29). 
+
+```kotlin
+scope { WeatherActivity::class }
+```
+
+When the activity will `release` its scope, this will drop all instances from this scope.  If no scope is specified, the *root scope* is then used to store your components. 
+
+
+The `WeatherPresenter` component is also bound to `WeatherContract.Presenter` interface, thanks to explicit binding:
+
+```kotlin
+provide { WeatherPresenter(get(), get()) } bind { WeatherContract.Presenter::class }
+```
+ 
 ## The Weather View
 
+The [weather view](https://github.com/Ekito/koin/blob/master/koin-android/demo-app/src/main/kotlin/koin/sampleapp/weather/WeatherActivity.kt) consists of an Activity, displaying weather content. It implements `WeatherContract.View` interface.
 
+Once FAB has been clicked, `displayWeather()` will be called.
 
 ### Injection
 
-### Scopes
+Injection of presenter is done with `ìnject()` function like follow:
+
+```kotlin
+class WeatherActivity() : AppCompatActivity(), WeatherContract.View {
+
+    override val presenter: WeatherContract.Presenter by inject()
+    
+}
+```
+
+Note that the `ìnject()` function is only used for Android classes. Else injection is done by constructor directly.
+
+
+### Properties
+
+```kotlin
+// Fill external url property with Android string
+        koinContext.setProperty(WebModule.SERVER_URL, resources.getString(R.string.server_url))
+       
+```
+
+### Releasing scope
 
 ## Dealing with RxJava
 
