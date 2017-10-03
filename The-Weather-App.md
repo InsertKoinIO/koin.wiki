@@ -113,7 +113,7 @@ Once FAB has been clicked, `displayWeather()` will be called.
 
 ### Injection
 
-Injection of presenter is done with `ìnject()` function like follow:
+Injection of presenter is done with `by ìnject()` function like follow:
 
 ```kotlin
 class WeatherActivity() : AppCompatActivity(), WeatherContract.View {
@@ -123,20 +123,44 @@ class WeatherActivity() : AppCompatActivity(), WeatherContract.View {
 }
 ```
 
-Note that the `ìnject()` function is only used for Android classes. Else injection is done by constructor directly.
+Note that the `by ìnject()` function is only used for Android classes. Else injection is done by constructor directly, thanks to constructor injection.
 
 
 ### Properties
 
+In Koin, you can also set/inject properties. You can do it directly on context like follow:
+
 ```kotlin
 // Fill external url property with Android string
-        koinContext.setProperty(WebModule.SERVER_URL, resources.getString(R.string.server_url))
-       
+koinContext.setProperty(WebModule.SERVER_URL, resources.getString(R.string.server_url))       
 ```
+and inject it in any module definition:
+
+```kotlin
+// retrieve SERVER_URL string
+provide { retrofitWS(get(), getProperty(SERVER_URL)) }
+```
+
+You can also use the `by property()` in Android classes.
 
 ### Releasing scope
 
-## Dealing with RxJava
+A scope is a set of instances. The idea is to handle different components lifecycle and then release components with your needs.
+
+In wweather view Activity, we release the _WeatherActivity_ scope on `onDestroy()`:
+
+```kotlin
+override fun onDestroy() {
+        super.onDestroy()
+        release(this)
+    }
+```
+
+This will drop all instances for _WeatherActivity_ scope (our WeatherPresenter component here).
+
+### Dealing with RxJava
+
+
 
 ## Testing
 
