@@ -22,7 +22,7 @@ val myContext = Koin().init(applicationInstance).build(MyModule())
 
 This will return a [KoinContext](https://github.com/Ekito/koin/wiki#android-application-context) object. Koin proposes the [KoinContextAware](https://github.com/Ekito/koin/wiki#starting-koin-context) interface, to help define and bring your Koin context all over your app. Configure it
 
-## First modules
+## Modules
 
 ## The Weather View
 
