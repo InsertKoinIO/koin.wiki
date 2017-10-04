@@ -13,6 +13,7 @@ _Core_
 
 _Android_
 * KoinContext function builders : newKoinContext & lazyKoinContext
+* KoinContextAware interface now has a property, instead of a getter - better to overload
 
 _Sample App_
 * moved to folder koin-sample-app
