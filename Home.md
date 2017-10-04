@@ -146,7 +146,9 @@ class MainActivity : AppCompatActivity() {
 }
 ```
 
-### Loading mulitple modules
+## Advanced features
+
+### Loading multiple modules
 
 You can load several modules, into in your context like below:
 
