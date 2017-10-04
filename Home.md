@@ -44,6 +44,8 @@ declareContext {
 }
 ```
 
+_NB_: All components in Koin are singletons. You have to use **scopes** to handle lifecycle for your instances.
+
 ### Resolve a dependency
 
 In a Koin module, you can resolve an component instance with the `get()` function:
@@ -91,49 +93,27 @@ val processor = context.get<Processor>()
 processor.processing()
 ```
 
-### Android Application Context
+## Koin for Android
 
-Koin-Android provides a way to inject Android `ApplicationContext` for loading your modules. This way you will gain access to it, in your module context:
+### Setup
+
+the Koin-Android module  provides a way to bind your `ApplicationContext` and your Koin modules. This way you will gain access to it, in your module context. To setup your Android app, just extends KoinContextAware and override koinContext with a KoiContext builder function (`newKoinContext`or `lazyKoinContext`):
 
 ```Kotlin
-// fill applicationContext for Koin context
-val ctx = Koin().init(applicationContext).build(modules...)
+class MainApplication : Application(), KoinContextAware {
+
+     // Your Koin Context here
+    override val koinContext = newKoinContext(this, allModules())
+
+}
 ```
 
-This also allows to bring resouces and assets in your [AndroidModule]() class.
+In your AndroidModule classes, you have access to applicationContext, resources and assets in your [AndroidModule]() class. You can use it like below:
 
 ```Kotlin
 // use an Android String for URL
 provide { retrofitWS(get(), resources.getString(R.string.server_url)) }
 ```
-
-
-### Starting Koin Context
-
-To setup your App, you need to use [KoinContextAware]() interface on your Application class:
-
-```Kotlin
-class MainApplication : Application(), KoinContextAware {
-
-    /**
-     * Koin context
-     */
-    lateinit var context: KoinContext
-
-    /**
-     * KoinContextAware getter
-     */
-    override fun getKoin(): KoinContext = context
-
-    override fun onCreate() {
-        super.onCreate()
-
-        // init Koin with NetworkModule module
-        context = Koin().init(this).build(MyModule())
-    }
-}
-```
-
 
 ### Koin everywhere
 
@@ -143,12 +123,12 @@ When you have setup your project with `KoinContextAware`, you can use the **Andr
 * Activity
 * Fragment
 
-Just use the `getKoin()` function to get your Koin context.
+If you need to manually accesss to KoinContext, just use the `getKoin()` function to get your Koin context.
 
 
 ### Easy dependency injection
 
-When Koin has been configured for your application, you can use the `by inject<>()` function to inject your Activity or Fragment with your desired component:
+When Koin has been configured for your application, you can use the `by inject<>()` function to inject your Activity or Fragment with your desired component. Note that pure Kotlin components will be injected by constructor. Below, injection of WeatherService:  
 
 ```Kotlin
 class MainActivity : AppCompatActivity() {
@@ -165,13 +145,6 @@ class MainActivity : AppCompatActivity() {
     }
 }
 ```
-
-You can also get manually any component from the Koin context, with the `getKoin().get<>()` function:
-
-```Kotlin
-val weatherService = getKoin().get<WeatherService>()
-```
-
 
 ### Loading mulitple modules
 
@@ -227,12 +200,9 @@ class NetworkModule : Module() {
                 provide { retrofitWS(get(), resources.getString(R.string.server_url)) }
             }
 }
-
-// run context
-val context = Koin().build(MainActivityModule(), NetworkModule())
 ```
 
-The context will contains 2 scopes:
+The Koin context will contains 2 scopes:
 
 * Root scope : NetworkModule instances
 * MainActivity scope : MainActivityModule instances
@@ -243,21 +213,7 @@ The scope idea is to allow handle/differentiate module lifecycles & instances. Y
 
 ```Kotlin
 // release all instances from ServiceA scope
-context.release(MainActivity::class)
-```
-
-### Safely resolving a dependency
-
-If you are not sure about a dependency, you can resolve it safely with `getOrNull()`:
-
-```kotlin
-val ctx = Koin().build(MyModule())
-
-// will throw NoBeanDefFoundException if not found
-val serviceA = ctx.get<ServiceA>()
-
-// will return null if not found
-val serviceA = ctx.getOrNull<ServiceA>() 
+context.release(this) // this = MainActivity instance
 ```
 
 ### Runtime Safety, Compiled code base & Lazy linking
