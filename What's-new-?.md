@@ -1,30 +1,41 @@
 ## What's new?
 
-### Changes in 0.3.x
-
-_Gradle/Maven_
-* **android & android-support modules has been merged into android** Please use now:
+**android & android-support modules has been merged into android** Please use now:
 ```gradle
-compile 'org.koin:koin-android:0.3.0'
+compile 'org.koin:koin-android:$latest_version'
 ```
+
+### Changes in 0.3.1
+
+_Core_
+* Removed all loggers - rethinking of better Log/API
+
+_Android_
+* KoinContext function builders : newKoinContext & lazyKoinContext
+
+_Sample App_
+* moved to folder koin-sample-app
+
+### Changes in 0.3.0
 
 _Core_
 * Kotlin 1.1.50
-* KoinContext / Context - simplified operator injection (removed nullable functions)
+* KoinContext / Context - simplified operator injection (removed all nullable inject/get)
 * KoinContext.get() can make Injection by name
-* KoinContext.get() resolution can't be null anymore
-* Koin.build() can now build module list
-* Context.get() can provide a name for the given component
+* Koin.build() can now build a list of *Module*
+
+_DSL_
+* Context.get() can now provide a definition with a name
 * Context.get() operator have a bind property, to specify list of compatible interfaces to bind - is an alternative to bind {} operator
 
 _Android_
-* Merge android-support module - android module depends on last support library
+* Merge android & android-support modules
 * inject() can't be null anymore
-* inject() can be done by name
+* inject() can inject component by its name
 * property() can do property injection - can be nullable data
 
-_Demo App_
-* Weather demo application has been reviewed to be more complete : Full MVP example, RxJava Scheduling, Unit Tests with partial modules
+_Sample App_
+* Sample app (Weather demo application) has been reviewed to be more complete : Full MVP example, RxJava Scheduling, Unit Tests with partial modules loading & mocks 
 
 ### Changes in 0.2.x
 
