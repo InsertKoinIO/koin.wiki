@@ -1,13 +1,10 @@
-# The weather app
+# The weather sample app
 
-The Koin project own an Android demo app, which tries to cover general dependency injection usecases with Koin. You can find the app sources here: [demo-app](https://github.com/Ekito/koin/tree/master/koin-android/demo-app)
-
-<screenshots>
+The Koin project own an Android app, which tries to cover general dependency injection usecases with Koin. You can find the app sources here: [demo-app](https://github.com/Ekito/koin/tree/master/koin-android/koin-sample-app)
 
 ## About the app
 
 The weather app demo is a small app, which main view offers weather for given entered location. Just hit the FAB button, give an address and the weather will show up.
-
 
 ## Starting Koin
 
@@ -20,26 +17,19 @@ The first thing to do is to make your app being **KoinContextAware**. The [MainA
 ```Kotlin
 class MainApplication : Application(), KoinContextAware {
 
-    //KoinContext property
-    lateinit var koinContext: KoinContext
-
-    //KoinContext getter
-    override fun getKoin(): KoinContext = koinContext
+   // Koin Context
+    override val koinContext = newKoinContext(this, allModules())
 
     override fun onCreate() {
         super.onCreate()
-
-        // init Koin with all modules
-        koinContext = Koin().init(this).build(allModules())
-        
-        //...
+        //Koin is ready to use!
     }
 }
 ```
 
-Your Koin context is initialized thanks to the `Koin()` builder with the following line:
+Your Koin context is initialized thanks to the `newKoinContext()` function builder with the following:
 ```Kotlin
-koinContext = Koin().init(this).build(allModules())
+newKoinContext(this, allModules())
 ```
 
 You are now ready to 
@@ -157,10 +147,6 @@ override fun onDestroy() {
 ```
 
 This will drop all instances for _WeatherActivity_ scope (our WeatherPresenter component here).
-
-### Dealing with RxJava
-
-
 
 ## Testing
 
