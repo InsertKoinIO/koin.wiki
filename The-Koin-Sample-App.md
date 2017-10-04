@@ -152,8 +152,10 @@ This will drop all instances for _WeatherActivity_ scope (our WeatherPresenter c
 
 You can also reuse modules for testing purpose. Here below, we build presenter and web modules, while inject TestSchedulerProvider to help test RxJava services. You can check the [weather presenter test](https://github.com/Ekito/koin/blob/master/koin-android/koin-sample-app/src/test/java/fr/ekito/myweatherapp/weather/WeatherPresenterTest.kt) file.
 
+You need to build your context manually: `Koin().build(/* module list */)`
+
 ```kotlin
-lateinit var presenter: WeatherContract.Presenter
+    lateinit var presenter: WeatherContract.Presenter
     @Mock lateinit var view: WeatherContract.View
     @Mock lateinit var weatherWS: WeatherWS
 
@@ -161,8 +163,6 @@ lateinit var presenter: WeatherContract.Presenter
     fun before() {
         MockitoAnnotations.initMocks(this)
         val context = Koin().build(arrayListOf(TestWebServicesModule(), WebModule(), WeatherModule()))
-        // provide mock as View component
-        context.provide { view }
 
         // inject server property
         context.setProperty(WebModule.SERVER_URL, TestWebServicesModule.SERVER_URL)
