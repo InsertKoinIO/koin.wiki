@@ -8,6 +8,7 @@ compile 'org.koin:koin-android:$latest_version'
 ### Changes in 0.3.1
 
 _Core_
+* Kotlin 1.1.51
 * Removed all loggers - rethinking of better Log/API
 
 _Android_
