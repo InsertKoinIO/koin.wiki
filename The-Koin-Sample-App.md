@@ -41,53 +41,47 @@ _NB_: `allModules()` is a function that return a list of `AndroidModule`
 
 You have to declare your dependencies with the Koin DSL. 
 
-
-### Koin DSL
-
-To describe your module, you can use the following **Koin DSL** keywords:
-
-* `provide { /* component definition */ }` declares a component for your [Module](https://github.com/Ekito/koin/wiki#module-class) - You provide a function to instanciate your component
-* `bind {/* compatible type */}` [bind](https://github.com/Ekito/koin/wiki#type-binding) a compatible type for *provided definition* (use it behind provide{} expression)
-* `get()` resolve a component dependency
-* `scope {/* scope class */}` use the given [scope](https://github.com/Ekito/koin/wiki#scopes) for current module's definitions
+Check the [Koin DSL](https://github.com/Ekito/koin/wiki/Koin-DSL) page for more details about the DSL.
 
 ### Weather App Modules
 
 Modules have been gathered in a [dedicated file](https://github.com/Ekito/koin/blob/master/koin-android/demo-app/src/main/kotlin/koin/sampleapp/di/all_modules.kt). This file describes the following modules:
 
-* [WeatherModule](https://github.com/Ekito/koin/blob/master/koin-android/demo-app/src/main/kotlin/koin/sampleapp/di/all_modules.kt#L24) - Weather view module 
-* [MainModule](https://github.com/Ekito/koin/blob/master/koin-android/demo-app/src/main/kotlin/koin/sampleapp/di/all_modules.kt#L24) - Global definitions
-* [WebModule](https://github.com/Ekito/koin/blob/master/koin-android/demo-app/src/main/kotlin/koin/sampleapp/di/all_modules.kt#L43) - Web services components
+* [WeatherModule](https://github.com/Ekito/koin/blob/master/koin-android/koin-sample-app/src/main/kotlin/org/koin/sampleapp/di/all_modules.kt#L19) - Weather view context & Weather data repository 
+* [RemoteDataSourceModule](https://github.com/Ekito/koin/blob/master/koin-android/koin-sample-app/src/main/kotlin/org/koin/sampleapp/di/all_modules.kt#L34) - Weather DataSource using Retrofit/OkHttp
+* [RxModule](https://github.com/Ekito/koin/blob/master/koin-android/koin-sample-app/src/main/kotlin/org/koin/sampleapp/di/all_modules.kt#L62) - RxScheduling Strategy component
 
-MainModule & WebModule are declaring singletons components (RxScheduler, OkHttp client, Retrofit Web Services).
-
-WeatherModule declares a WeatherView presenter, that is scoped with the WeatherView activity.
+The [WeatherActivity context](https://github.com/Ekito/koin/blob/master/koin-android/koin-sample-app/src/main/kotlin/org/koin/sampleapp/di/all_modules.kt#L21) describes the presenter - can be dropped later
 
 ### Components resolution
 
 ```kotlin
 class WeatherModule : AndroidModule() {
-    override fun context() =
-            declareContext {
-                //...
-                provide { WeatherPresenter(get(), get()) }
-            }
-}
+    override fun context() = applicationContext {
+        context(name = ...) {
+            provideFactory { WeatherPresenter(get(), get()) } bind (WeatherContract.Presenter::class)
+        }
+
+        provide { WeatherRepository(get()) }
+    }
 ```
 
-You can directly bind any components in constructor, with `get()` operator in your module. This will solve the right instance on resolution time. Here, we resolve needed depencies for `WeatherPresenter` class.
+You can directly bind any components in constructor, with `get()` operator in your module. This will solve the right instance on resolution time. Here, we resolve needed dependencies for `WeatherPresenter` class.
  
 
-### Scopes & Interface Bindings
+### Sub Contexts
 
-WeatherModule is [scoped to WeatherActivity](https://github.com/Ekito/koin/blob/master/koin-android/demo-app/src/main/kotlin/koin/sampleapp/di/all_modules.kt#L29). 
+The [WeatherActivity context](https://github.com/Ekito/koin/blob/master/koin-android/koin-sample-app/src/main/kotlin/org/koin/sampleapp/di/all_modules.kt#L21) describes the presenter - can be dropped later 
 
 ```kotlin
-scope { WeatherActivity::class }
+context(name = "WeatherActivity") {
+            provideFactory { WeatherPresenter(get(), get()) } bind (WeatherContract.Presenter::class)
+        }
 ```
 
-When the activity will `release` its scope, this will drop all instances from this scope.  If no scope is specified, the *root scope* is then used to store your components. 
+When the activity will `release` its context, this will drop all instances from it.
 
+### Interface bindings
 
 The `WeatherPresenter` component is also bound to `WeatherContract.Presenter` interface, thanks to explicit binding:
 
@@ -140,9 +134,9 @@ A scope is a set of instances. The idea is to handle different components lifecy
 In weather view Activity, we release the _WeatherActivity_ scope on `onDestroy()`:
 
 ```kotlin
-override fun onDestroy() {
-        super.onDestroy()
-        release(this)
+override fun onPause() {
+        super.onPause()
+        release("WeatherActivity")
     }
 ```
 
