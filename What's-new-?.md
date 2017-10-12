@@ -5,6 +5,29 @@
 compile 'org.koin:koin-android:$latest_version'
 ```
 
+### Changes in 0.4.0
+
+Koin DSL has been reviewed to be more easy to understand, and allow easy writing of modules. No need anymore of several module classes, you can now include subcontexts in one module. You can now provide factory components, and bind is simpler to write.
+
+Now you can launch a **dry run** of you modules to check if dependency graph is complete.
+
+_DSL_ reviewed to help understand the Koin DSL and write modulrs more easily :
+
+* `declareContext` function builder has been replaced with `applicationContext`
+* `context` describes a subcontext in which your describes components - A context jsut need a name, to be release later
+*  `provideFactory` describes a factory - each time the component is injected, a new instance is created (not kept in registry)
+*  `bind` do ont need a lambda expression anymore, just a class as argument: `bind MyPresenter:class`
+
+_Core_
+
+* Koin works with hierarchic context description (also named scopes): `applicationContext` is the root context, and can have sub contexts (declared with `context`)
+* `KoinContext.release( name )` target a context by its name (no more class needed)
+* `KoinCOntext.dryRun()` run all tour dependencies and check if a component can't be injected - **to be used in test**
+
+_Sample App_ & _Android_
+
+* updated for the new core update
+
 ### Changes in 0.3.1
 
 _Core_
