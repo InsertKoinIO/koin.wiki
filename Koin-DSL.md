@@ -1,8 +1,10 @@
 To describe your module, you can use the following **Koin DSL** keywords:
-
-* `provide { /* component definition */ }` declares a component for your [Module](https://github.com/Ekito/koin/wiki#module-class) - You provide a function to instanciate your component
-* `bind {/* compatible type */}` [bind](https://github.com/Ekito/koin/wiki#type-binding) a compatible type for *provided definition* (use it behind provide{} expression)
+* `applicationContext` the root context application
+* `provide { /* component definition */ }` declares a component for your [Module](https://github.com/Ekito/koin/wiki#module-class) - You provide a function to instantiate your component
+* `provideFactory { /* component definition */ }` declares a factory component for your [Module] -
+ Instance is created each time - You provide a function to instantiate your component
+* `bind (/* compatible class */)` [bind](https://github.com/Ekito/koin/wiki#type-binding) a compatible type for *provided definition* (use it behind provide{} expression)
 * `get()` resolve a component dependency
-* `scope {/* scope class */}` use the given [scope](https://github.com/Ekito/koin/wiki#scopes) for current module's definitions
+* `context (/* name */)` declare a subcontext for your components
 
-_NB_: Koin is simple: All your components are singletons. You have to use **scopes** to handle your components lifecycle and release them when needed.
+_NB_: In Koin **all your components are singletons**, whereas you need to use provideFactory. Use the **subcontexts** to handle your components lifecycle and release them when needed.
