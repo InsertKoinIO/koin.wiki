@@ -1,4 +1,4 @@
-# Migrating your code to 0.4.x
+# Migrating to 0.4.x
 
 If you were using Koin in version 0.3.x or below, 0.4.x brings some breaking changes. This new version tries to brings things easier to understand. One of the main problem of 0.3.x is the constraint to describe a scope per module. 
  
@@ -53,7 +53,7 @@ class TodoAppModule : AndroidModule() {
 }
 ```
 
-## 0.4.0 Changes
+## Changes
 
 * `declareContext` has been renamed `applicationContext`, and behind give a better idea that you are describing your application context
 *  `scope()`has been dropped for `context()` - *context* describes a sub context of your application, has a a name and can have also sub context itself (sub contexts are hierarchicals)
