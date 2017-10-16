@@ -1,9 +1,9 @@
 # Migrating to 0.4.x
 
-If you were using Koin in version 0.3.x or below, 0.4.x brings some breaking changes. This new version tries to brings things easier to understand. One of the main problem of 0.3.x is the constraint to describe a scope per module. 
- 
-Here is an overview of the new features of 0.4.0 release:
+If you were using Koin in version 0.3.x or below, 0.4.x brings some breaking changes. This new version makes Koin concepts easier to understand.
 
+
+One of the main restriction of 0.3.x is the need to describe a scope per module class. 
 In 0.3.x, you could have:
 
 ```kotlin
@@ -55,18 +55,30 @@ class TodoAppModule : AndroidModule() {
 
 ## Changes
 
-* `declareContext` has been renamed `applicationContext`, and behind give a better idea that you are describing your application context
-*  `scope()`has been dropped for `context()` - *context* describes a sub context of your application, has a a name and can have also sub context itself (sub contexts are hierarchicals)
-* `bind` doesn't need any more to declare your bound class, but just the class in argument
-* `KoinContext.release()` is called with context's name, not class/owner instance anymore  
+_DSL_
+
+* `declareContext{}` has been renamed `applicationContext{}`, and behind gives a better idea that you are describing your application context (the root context of your app)
+*  `scope(){}`has been dropped for `context(){}` - *context* describes a sub context of your application, has a a name and can have also sub context itself (sub contexts are hierarchicals)
+* `bind{}` doesn't need lambda anymore to declare your bound class, but just the class in argument: `bind()`
+
+_Core_
+
+* `KoinContext.release()` is now called with context's name, no owner class instance
 
 ## New features
-* `KoinContext.dryRun` help to run your modules and check if every dependency can be injected
+
+_DSL_
+
 * `provideFactory` is a DSL keyword to provide a factory definition instead of singleton
 
-## Context & Scope
-You can still declare several modules and lazy link them as usual.
+_Core_
 
-Context declaration is now easier. It offers you a way of grouping instances, in order to drop them later according to your lifecycle.
+* `KoinContext.dryRun()` help to run your modules and check if every dependency can be injected
+
+
+## Context & Scope
+You can still declare several modules and lazy link them as in previous versions.
+
+Context declaration is now easier. It offers you a way of grouping instances, in order to drop them later according to your lifecycle (scope handle).
 
 
