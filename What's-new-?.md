@@ -9,20 +9,20 @@ compile 'org.koin:koin-android:$latest_version'
 
 Koin DSL has been reviewed to be more easy to understand, and allow easy writing of modules. No need anymore of several module classes, you can now include subcontexts in one module. You can now provide factory components, and bind is simpler to write.
 
-Now you can launch a **dry run** of you modules to check if dependency graph is complete.
+The **dry run** feature, allows to run all of you modules in order to check if dependency graph is complete.
 
-_DSL_ reviewed to help understand the Koin DSL and write modulrs more easily :
+_DSL_
 
-* `declareContext` function builder has been replaced with `applicationContext`
-* `context` describes a subcontext in which your describes components - A context jsut need a name, to be release later
-*  `provideFactory` describes a factory - each time the component is injected, a new instance is created (not kept in registry)
-*  `bind` do ont need a lambda expression anymore, just a class as argument: `bind MyPresenter:class`
+* replaced `declareContext{}` has been renamed `applicationContext{}`, and behind gives a better idea that you are describing your application context (the root context of your app)
+* Updated `scope(){}`has been dropped for `context(){}` - *context* describes a sub context of your application, has a a name and can have also sub context itself (sub contexts are hierarchicals)
+* Updated `bind{}` doesn't need lambda anymore to declare your bound class, but just the class in argument: `bind()`
+* Added `provideFactory` is a DSL keyword to provide a factory definition instead of singleton
+
 
 _Core_
 
-* Koin works with hierarchic context description (also named scopes): `applicationContext` is the root context, and can have sub contexts (declared with `context`)
-* `KoinContext.release( name )` target a context by its name (no more class needed)
-* `KoinCOntext.dryRun()` run all tour dependencies and check if a component can't be injected - **to be used in test**
+* Updated `KoinContext.release()` is now called with context's name, no owner class instance
+* Added `KoinContext.dryRun()` help to run your modules and check if every dependency can be injected
 
 _Sample App_ & _Android_
 
