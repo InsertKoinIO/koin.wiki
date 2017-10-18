@@ -4,7 +4,7 @@ Those pages gather definitions and concepts about the Koin framework. To start u
 
 ### [Koin DSL](https://github.com/Ekito/koin/wiki/Koin-DSL) 
 
-### [Concepts & Overview](https://github.com/Ekito/koin/wiki/Framework-Concepts-&-Vision)
+### [Concepts & Overview](https://github.com/Ekito/koin/wiki/Koin:-Overview-&-Concepts)
 
 ### [Sample App](https://github.com/Ekito/koin/wiki/The-Koin-Sample-App)
 
