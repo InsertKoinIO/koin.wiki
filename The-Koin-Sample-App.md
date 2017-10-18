@@ -1,6 +1,6 @@
 # The weather sample app
 
-The Koin project own an Android app, which tries to cover general dependency injection usecases with Koin. You can find the app sources here: [koin-sample-app](https://github.com/Ekito/koin/tree/master/koin-android/koin-sample-app)
+The Koin project own an Android app, which tries to cover general dependency injection use cases with Koin. You can find the app sources here: [koin-sample-app](https://github.com/Ekito/koin/tree/master/koin-android/koin-sample-app)
 
 ## About the app
 
@@ -129,7 +129,7 @@ You can also use the `by property()` in Android classes.
 
 ### Releasing scope
 
-A scope is a set of instances. The idea is to handle different components lifecycle and then release components with your needs.
+A scope is a set of instances. The idea is to handle different components life cycle and then release components with your needs.
 
 In weather view Activity, we release the _WeatherActivity_ scope on `onDestroy()`:
 
