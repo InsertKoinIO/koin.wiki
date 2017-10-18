@@ -79,6 +79,6 @@ _Core_
 ## Context & Scope
 You can still declare several modules and lazy link them as in previous versions.
 
-Context declaration is now easier. It offers you a way of grouping instances, in order to drop them later according to your lifecycle (scope handle).
+Context declaration is now easier. It offers you a way of grouping instances, in order to drop them later according to your life cycle (scope handle).
 
 
