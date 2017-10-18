@@ -1,5 +1,3 @@
-# Koin Framework
-
 ## Koin DSL 
 
 Koin DSL is a Kotlin internal DSL (compatible with you Kotlin application source code), to help you define dependencies and injections in your application.
