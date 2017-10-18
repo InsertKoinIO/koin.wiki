@@ -7,4 +7,4 @@ To describe your module, you can use the following **Koin DSL** keywords:
 * `get()` resolve a component dependency
 * `context (/* name */)` declare a subcontext for your components
 
-_NB_: In Koin **all your components are singletons**, whereas you need to use provideFactory. Use the **subcontexts** to handle your components lifecycle and release them when needed.
+_NB_: In Koin **all your components are singletons**, whereas you need to use provideFactory. Use the **sub contexts** to handle your components life cycle and release them when needed.
