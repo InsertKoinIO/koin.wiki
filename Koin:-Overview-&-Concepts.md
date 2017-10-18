@@ -1,8 +1,5 @@
-## Koin DSL 
+## [Koin DSL](https://github.com/Ekito/koin/wiki/Koin-DSL) 
 
-Koin DSL is a Kotlin internal DSL (compatible with you Kotlin application source code), to help you define dependencies and injections in your application.
-
-You need to gather definitions in a module.
 
 ### Module
 
