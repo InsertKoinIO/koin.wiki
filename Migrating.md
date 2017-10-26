@@ -1,3 +1,9 @@
+# Migrating to 0.5.x
+
+No need anymore of implmenting `KoinContextAware` in your `Application` class. Just use `startAndroidContext` function from your `Application` class.
+
+Koin-Android package have moved. You need to clean and re-import in AndroidModule.
+
 # Migrating to 0.4.x
 
 If you were using Koin in version 0.3.x or below, 0.4.x brings some breaking changes. This new version makes Koin concepts easier to understand.
