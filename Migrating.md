@@ -2,7 +2,8 @@
 
 No need anymore of implmenting `KoinContextAware` in your `Application` class. Just use `startAndroidContext` function from your `Application` class.
 
-Koin-Android package have moved. You need to clean and re-import in AndroidModule.
+Koin-Android packages have been moved. You need to clean stuffs and re-import in AndroidModule.
+Also any `by inject()` or `by property()` must be reimported.
 
 # Migrating to 0.4.x
 
