@@ -5,6 +5,28 @@
 compile 'org.koin:koin-android:$latest_version'
 ```
 
+### Changes in 0.5.0
+
+_Core_ 
+
+* Koin now provide a **stand alone context** support to provide koin context in an agnostic way
+* `startContext` function to start a Koin context
+* property injection/resolution is now strict. Property injection is not nullable anymore
+* `koinContext.removeProperties()` remove properties by their keys
+* Simple logger to help logging/debugging
+
+_Android_
+* `startAndroidContext` function to start an Android Koin context
+* `KoinContextAware` interfaces have been removed
+* Koin/Android extensions greatly simplified
+* packages have been moved - need reimport for AndroidModule, `by inject` and `by property`
+* `ContextAwareActivity` & `ContextAwareFragment` are components to help you automatically release contexts - don't hesitate to do it manually
+
+_Tests_
+
+* Creation of 'org.koin:koin-test:' module, provide testing feature about Koin
+
+
 ### Changes in 0.4.0
 
 Koin DSL has been reviewed to be more easy to understand, and allow easy writing of modules. No need anymore of several module classes, you can now include subcontexts in one module. You can now provide factory components, and bind is simpler to write.
