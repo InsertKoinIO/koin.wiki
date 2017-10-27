@@ -1,9 +1,31 @@
 ## What's new?
 
-**android & android-support modules has been merged into android** Please use now:
+Following Koin gradle/maven modules are available:
+
 ```gradle
 compile 'org.koin:koin-android:$latest_version'
+compile 'org.koin:koin-test:$latest_version'
+compile 'org.koin:koin-core:$latest_version'
 ```
+
+### Changes in 0.5.1
+
+_Core_
+
+* property value set does not allow Any? value
+* starters builder have been moved to [test] & [android]
+* removed base starter 
+
+_Android_
+
+* starter builder extension for Application class only
+
+_Tests_
+
+* starter builder extension for KoinTest class only
+
+javadoc is now generated with Dokka
+
 
 ### Changes in 0.5.0
 
