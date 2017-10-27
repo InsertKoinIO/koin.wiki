@@ -15,21 +15,18 @@ Once you have declared your Koin dependency in your gradle file (check latest ve
 The first thing to do is to make your app being **KoinContextAware**. The [MainApplication](https://github.com/Ekito/koin/blob/master/koin-android/demo-app/src/main/kotlin/koin/sampleapp/MainApplication.kt) class extends the `KoinContextAware`interface and implement a backing property for `KoinContext`
 
 ```Kotlin
-class MainApplication : Application(), KoinContextAware {
-
-   // Koin Context
-    override val koinContext = newKoinContext(this, allModules())
+class MainApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        //Koin is ready to use!
+        startAndroidContext(this, allModules())
     }
 }
 ```
 
-Your Koin context is initialized thanks to the `newKoinContext()` function builder with the following:
+Your Koin context is initialized thanks to the `startAndroidContext()` function builder with the following:
 ```Kotlin
-newKoinContext(this, allModules())
+startAndroidContext(this, allModules())
 ```
 
 You are now ready to 
@@ -116,8 +113,16 @@ In Koin, you can also set/inject properties. You can do it directly on context l
 
 ```kotlin
 // Fill external url property with Android string
-koinContext.setProperty(WebModule.SERVER_URL, resources.getString(R.string.server_url))       
+getKoin().setProperty(WebModule.SERVER_URL, resources.getString(R.string.server_url))       
 ```
+
+or more directly:
+
+```kotlin
+// Fill external url property with Android string
+getKoin().bindString(R.string.server_url, WeatherModule.SERVER_URL)      
+```
+
 and inject it in any module definition:
 
 ```kotlin
@@ -136,7 +141,7 @@ In weather view Activity, we release the _WeatherActivity_ scope on `onDestroy()
 ```kotlin
 override fun onPause() {
         super.onPause()
-        release("WeatherActivity")
+        releaseContext("WeatherActivity")
     }
 ```
 
