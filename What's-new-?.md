@@ -8,6 +8,18 @@ compile 'org.koin:koin-test:$latest_version'
 compile 'org.koin:koin-core:$latest_version'
 ```
 
+### Changes in 0.5.2
+
+_Core_
+
+* `getProperty()` can provide a default value if key property is missing 
+* `provide()` can be use on a KoinContext directly, to declare on component
+
+_Android_
+
+* `applicationContext` has been renamed `androidApplication`
+
+
 ### Changes in 0.5.1
 
 _Core_
