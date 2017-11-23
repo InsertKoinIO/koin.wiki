@@ -1,3 +1,10 @@
+# Migrating to 0.6.x
+
+* No more need of `getKoin()`
+* Any `startContext()` or `startAndroiContext()` have been renamed to `startKoin()`
+* `KoinComponent` interface can be used to bring Koin power to any class if needed
+* to set a property, use the `setProperty()`function
+
 # Migrating to 0.5.x
 
 No need anymore of implmenting `KoinContextAware` in your `Application` class. Just use `startAndroidContext` function from your `Application` class.
