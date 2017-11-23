@@ -8,6 +8,41 @@ compile 'org.koin:koin-test:$latest_version'
 compile 'org.koin:koin-core:$latest_version'
 ```
 
+### Changes in 0.6.0
+
+The target of this release was to simplify and make clearer the syntax of Koin.
+
+_DSL_
+
+* `getProperties` can now have a default value
+
+_Core_
+
+* Stand alone complex & KoinComponent have been reviewed
+* renamed startContext functions to `startKoin()`
+* KoinComponent
+  - inject/property
+  - setProperty
+  - release context or properties
+  - startKoin
+
+* Koin can load properties from koin.properties file or system properties
+* `startKoin()` have now a `properties` parameter to give additional properties at startup
+
+#### No more `getKoin()` !
+
+KoinTest
+* directly extends `KoinComponent`
+* context assert/test tools & extensions
+* `dryRun()` is usable in a Kointest component, after a `startKoin`
+
+Android
+* fix/better extensions for Android
+* `bindProperty()` renamed to `setProperty()`
+* `startAndroidContext()` has been renamed to `startKoin()`
+* ContextAware Components can be configured for drop stratgey (onDestroy or onPause). Default method is onPause
+* load assets/koin.properties if present
+
 ### Changes in 0.5.2
 
 _Core_
