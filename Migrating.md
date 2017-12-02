@@ -4,6 +4,7 @@
 * Any `startContext()` or `startAndroiContext()` have been renamed to `startKoin()`
 * `KoinComponent` interface can be used to bring Koin power to any class if needed
 * to set a property, use the `setProperty()`function
+* close your Koin context with `closeKoin()`
 
 # Migrating to 0.5.x
 
