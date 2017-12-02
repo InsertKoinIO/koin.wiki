@@ -3,10 +3,41 @@
 Following Koin gradle/maven modules are available:
 
 ```gradle
-compile 'org.koin:koin-android:$latest_version'
-compile 'org.koin:koin-test:$latest_version'
+// be sure to have jcenter repository in your build file
+
+// Koin for Kotlin apps
 compile 'org.koin:koin-core:$latest_version'
+// Koin for Android apps
+compile 'org.koin:koin-android:$latest_version'
+// Koin for Ktor apps
+compile 'org.koin:koin-ktor:$latest_version'
+// Koin for testing
+compile 'org.koin:koin-test:$latest_version'
 ```
+
+### Changes in 0.6.1
+
+_Core_
+
+* Added context/sub-contexts visibility checks
+* `startKoin()` is now part of standAloenContext
+* `closeKoin()` now close actual Koin context
+* `KoinComponent` has `get()` and `getProperty()`
+
+_Android_
+
+* reworked `starKoin()` function
+* reviewed android base extensions to find high-level extension point
+
+_Samples_
+
+* added kotlin-simpleapp - sample application for pure Kotlin 
+* added ktor-starter - for demoing Koin for Ktor web app development
+
+_Ktor_
+
+* koin-ktor module has been started
+
 
 ### Changes in 0.6.0
 
